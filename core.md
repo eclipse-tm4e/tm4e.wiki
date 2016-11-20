@@ -1,5 +1,7 @@
 # Core
 
+org.eclipse.language.textmate.core is the project which provide TextMate tokenizer which is not linked to Eclipse.
+
 ```java
 Registry registry = new Registry();
 IGrammar grammar = registry.loadGrammarFromPathSync("JavaScript.tmLanguage",
