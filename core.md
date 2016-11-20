@@ -1,6 +1,6 @@
 # Core
 
-org.eclipse.language.textmate.core is the project which provide TextMate tokenizer which is not linked to Eclipse.
+**org.eclipse.language.textmate.core** is the project which provide TextMate tokenizer which is not linked to Eclipse (you could use with Swing or other UI toolkit).
 
 ```java
 Registry registry = new Registry();
