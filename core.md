@@ -2,6 +2,11 @@
 
 **org.eclipse.language.textmate.core** is the project which provide TextMate tokenizer which is not linked to Eclipse (you could use with Swing or other UI toolkit).
 
+## API
+
+It provides the same API than [vscode-textmate](https://github.com/Microsoft/vscode-textmate).
+
+
 ```java
 Registry registry = new Registry();
 IGrammar grammar = registry.loadGrammarFromPathSync("JavaScript.tmLanguage",
