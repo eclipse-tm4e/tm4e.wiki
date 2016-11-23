@@ -1,5 +1,7 @@
 # Core
 
+Port of [vscode-textmate](https://github.com/Microsoft/vscode-textmate) written in TypeScript to Java
+
 **org.eclipse.language.textmate.core** is the project which provide TextMate tokenizer which is not linked to Eclipse (you could use with Swing or other UI toolkit).
 
 ## API
