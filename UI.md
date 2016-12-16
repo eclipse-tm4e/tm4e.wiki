@@ -8,7 +8,7 @@ Support XML TextMate language grammar (plist) and JSON TextMate language grammar
  
 ```xml
 <extension
-      point="org.eclipse.textmate4e.core.grammars">
+      point="org.eclipse.tm4e.core.grammars">
    <grammar
    		scopeName="source.json"
         path="./syntaxes/JSON.tmLanguage" >
@@ -26,9 +26,9 @@ Support for CSS Theme (TODO support for TextMate theme).
 
 ```xml
 <extension
-      point="org.eclipse.textmate4e.ui.themes">
+      point="org.eclipse.tm4e.ui.themes">
    <theme
-         id="org.eclipse.textmate4e.ui.themes.Light"
+         id="org.eclipse.tm4e.ui.themes.Light"
    		name="Light"
          path="./themes/Light.css" >
    </theme>
@@ -36,7 +36,7 @@ Support for CSS Theme (TODO support for TextMate theme).
    <!-- Use SolarizedLight theme for CSS -->
    <themeContentTypeBinding
          contentTypeId="org.eclipse.languageserver.languages.css"
-         themeId="org.eclipse.textmate4e.ui.themes.SolarizedLight">
+         themeId="org.eclipse.tm4e.ui.themes.SolarizedLight">
    </themeContentTypeBinding>
             
 </extension>
@@ -49,16 +49,16 @@ Provide the TMPresentationReconclier
 ## With TextEditor
 
 ```java
-package org.eclipse.textmate4e.samples.typescript;
+package org.eclipse.tm4e.samples.typescript;
 
 import org.eclipse.jface.text.presentation.IPresentationReconciler;
 import org.eclipse.jface.text.source.ISourceViewer;
 import org.eclipse.jface.text.source.SourceViewerConfiguration;
 import org.eclipse.language.textmate.core.grammar.IGrammar;
 import org.eclipse.language.textmate.core.registry.Registry;
-import org.eclipse.textmate4e.ui.text.TMPresentationReconciler;
-import org.eclipse.textmate4e.ui.themes.ITokenProvider;
-import org.eclipse.textmate4e.ui.themes.css.CSSTokenProvider;
+import org.eclipse.tm4e.ui.text.TMPresentationReconciler;
+import org.eclipse.tm4e.ui.themes.ITokenProvider;
+import org.eclipse.tm4e.ui.themes.css.CSSTokenProvider;
 
 public class TypeScriptViewerConfiguration extends SourceViewerConfiguration {
 
@@ -93,7 +93,7 @@ public class TypeScriptViewerConfiguration extends SourceViewerConfiguration {
 ```
 
 ```java
-package org.eclipse.textmate4e.samples.typescript;
+package org.eclipse.tm4e.samples.typescript;
 
 import org.eclipse.ui.editors.text.TextEditor;
 
@@ -111,7 +111,7 @@ public class TypeScriptEditor extends TextEditor {
 <extension
       point="org.eclipse.ui.genericeditor.presentationReconcilers">
    <presentationReconciler
-         class="org.eclipse.textmate4e.ui.text.TMPresentationReconciler"
+         class="org.eclipse.tm4e.ui.text.TMPresentationReconciler"
          contentType="org.eclipse.languageserver.languages.csharp">
    </presentationReconciler>
 </extension>

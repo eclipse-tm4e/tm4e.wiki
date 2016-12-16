@@ -1,4 +1,4 @@
 ## Contents
-- **textmate4e**
+- **tm4e**
     - [Core](Core)
     - [UI](UI)    
