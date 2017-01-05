@@ -1,5 +1,7 @@
 # Eclipse
 
+You can find samples inside the [org.eclipse.tm4e.samples](https://github.com/angelozerr/textmate.java/tree/master/org.eclipse.tm4e.samples) project.
+
 ## Extension Point
 
 ### grammars
@@ -22,88 +24,108 @@ Support XML TextMate language grammar (plist) and JSON TextMate language grammar
 
 ### themes
 
-Support for CSS Theme (TODO support for TextMate theme).
+TM4E provides several default themes (Light, Dark) which is linked to the Eclipse Appearance
+
+But you can define your own theme like this:
 
 ```xml
 <extension
       point="org.eclipse.tm4e.ui.themes">
    <theme
-         id="org.eclipse.tm4e.ui.themes.Light"
-   		name="Light"
-         path="./themes/Light.css" >
+         id="org.eclipse.tm4e.ui.themes.MyTheme"
+   		 name="MyTheme"
+         path="./themes/MyTheme.css" >
    </theme>
-      
-   <!-- Use SolarizedLight theme for CSS -->
-   <themeContentTypeBinding
-         contentTypeId="org.eclipse.languageserver.languages.css"
-         themeId="org.eclipse.tm4e.ui.themes.SolarizedLight">
-   </themeContentTypeBinding>
-            
 </extension>
 ```
 
 ## TMPresentationReconclier
 
-Provide the TMPresentationReconclier
+TM4E provides the TMPresentationReconclier.
+
+Here a quick recipe to consume a textMate grammar with your editor. The following sample is for a Freemarker editor:
+
+ * defines a content type for your file:
+
+```xml
+<extension
+     point="org.eclipse.core.contenttype.contentTypes">
+  <content-type
+        base-type="org.eclipse.core.runtime.text"
+        file-extensions="ftl"
+        id="org.eclipse.tm4e.samples.freemarker"
+        name="Freemarker"
+        priority="normal">
+  </content-type>
+</extension>  
+```
+
+ * register your TextMate grammar and bind it with your content type:
+ 
+ ```xml
+<extension
+      point="org.eclipse.tm4e.core.grammars">
+   <grammar
+       scopeName="text.html.ftl"
+       path="./syntaxes/ftl.tmLanguage" >
+   </grammar>      
+   <scopeNameContentTypeBinding
+         contentTypeId="org.eclipse.tm4e.samples.freemarker"
+         scopeName="text.html.ftl">
+   </scopeNameContentTypeBinding>
+</extension>
+```
 
 ## With TextEditor
 
 ```java
-package org.eclipse.tm4e.samples.typescript;
+package org.eclipse.tm4e.samples.freemarker;
 
 import org.eclipse.jface.text.presentation.IPresentationReconciler;
 import org.eclipse.jface.text.source.ISourceViewer;
 import org.eclipse.jface.text.source.SourceViewerConfiguration;
-import org.eclipse.language.textmate.core.grammar.IGrammar;
-import org.eclipse.language.textmate.core.registry.Registry;
 import org.eclipse.tm4e.ui.text.TMPresentationReconciler;
-import org.eclipse.tm4e.ui.themes.ITokenProvider;
-import org.eclipse.tm4e.ui.themes.css.CSSTokenProvider;
 
-public class TypeScriptViewerConfiguration extends SourceViewerConfiguration {
+public class FreemarkerViewerConfiguration extends SourceViewerConfiguration {
 
 	@Override
 	public IPresentationReconciler getPresentationReconciler(ISourceViewer viewer) {
 		// Defines a TextMate Presentation reconcilier
-		TMPresentationReconciler reconciler = new TMPresentationReconciler();
-		// Set the TypeScript grammar
-		reconciler.setGrammar(getGrammar());
-		// Set the token provider used to style editor tokens
-		reconciler.setTokenProvider(getTokenProvider());
-		return reconciler;
+		return new TMPresentationReconciler();
 	}
 
-	private IGrammar getGrammar() {
-		// TODO: cache the grammar
-		Registry registry = new Registry();
-		try {
-			return registry.loadGrammarFromPathSync("TypeScript.tmLanguage",
-					TypeScriptViewerConfiguration.class.getResourceAsStream("TypeScript.tmLanguage"));
-		} catch (Exception e) {
-			e.printStackTrace();
-			return null;
-		}
-	}
-
-	private ITokenProvider getTokenProvider() {
-		// TODO: cache the token provider
-		return new CSSTokenProvider(TypeScriptViewerConfiguration.class.getResourceAsStream("style.css"));
-	}
 }
 ```
 
 ```java
-package org.eclipse.tm4e.samples.typescript;
+package org.eclipse.tm4e.samples.freemarker;
 
 import org.eclipse.ui.editors.text.TextEditor;
 
-public class TypeScriptEditor extends TextEditor {
+public class FreemarkerEditor extends TextEditor {
 
-	public TypeScriptEditor() {
-		setSourceViewerConfiguration(new TypeScriptViewerConfiguration());
+	public FreemarkerEditor() {
+		setSourceViewerConfiguration(new FreemarkerViewerConfiguration());
 	}
 }
 ```
+
+* define your editor and bind it with your content type:
+ 
+ ```xml   	
+<extension
+      point="org.eclipse.ui.editors">
+   <editor
+         name="Freemarker Editor"
+         icon="icons/freemarker.png"
+         class="org.eclipse.tm4e.samples.freemarker.FreemarkerEditor"
+         id="org.eclipse.tm4e.samples.freemarker.FreemarkerEditor">
+         <contentTypeBinding
+               contentTypeId="org.eclipse.tm4e.samples.freemarker">
+         </contentTypeBinding>
+   </editor>
+</extension> 
+``` 
 
 ## With GenericEditor
 
@@ -112,7 +134,32 @@ public class TypeScriptEditor extends TextEditor {
       point="org.eclipse.ui.genericeditor.presentationReconcilers">
    <presentationReconciler
          class="org.eclipse.tm4e.ui.text.TMPresentationReconciler"
-         contentType="org.eclipse.languageserver.languages.csharp">
+         contentType="org.eclipse.tm4e.samples.freemarker">
    </presentationReconciler>
 </extension>
+```
+
+## Advanced features
+
+You can force the theme (ex: Monokai or custom theme) for your editor with `TMPresentationReconciler#setThemeId(String themeId)` like this:
+
+```java
+package org.eclipse.tm4e.samples.typescript;
+
+import org.eclipse.jface.text.presentation.IPresentationReconciler;
+import org.eclipse.jface.text.source.ISourceViewer;
+import org.eclipse.jface.text.source.SourceViewerConfiguration;
+import org.eclipse.tm4e.ui.text.TMPresentationReconciler;
+import org.eclipse.tm4e.ui.themes.ThemeIdConstants;
+
+public class FreemarkertViewerConfiguration extends SourceViewerConfiguration {
+
+	@Override
+	public IPresentationReconciler getPresentationReconciler(ISourceViewer viewer) {
+		TMPresentationReconciler reconciler = new TMPresentationReconciler();
+		reconciler.setThemeId(ThemeIdConstants.Monokai);
+		return reconciler;
+	}
+	
+}
 ```
