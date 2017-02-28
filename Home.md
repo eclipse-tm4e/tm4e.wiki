@@ -1,1 +1,1 @@
-Welcome to the textmate.java wiki!
+Welcome to the tm4e wiki!
