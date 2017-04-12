@@ -6,11 +6,11 @@ You can find samples inside the [org.eclipse.tm4e.samples](https://github.com/an
 
 ### grammars
 
-Support XML TextMate language grammar (plist) and JSON TextMate language grammar (VSCode like).
+Support XML TextMate language grammar (`*.plist` and `*.tmLanguage` files) and JSON TextMate language grammar (VSCode like).
  
 ```xml
 <extension
-      point="org.eclipse.tm4e.core.grammars">
+      point="org.eclipse.tm4e.registry.grammars">
    <grammar
    		scopeName="source.json"
         path="./syntaxes/JSON.tmLanguage" >
