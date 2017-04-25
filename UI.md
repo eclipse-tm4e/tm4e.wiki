@@ -22,6 +22,43 @@ Support XML TextMate language grammar (`*.plist` and `*.tmLanguage` files) and J
 </extension>
 ```
 
+#### External grammar injection
+
+You can inject external grammar injection with the `org.eclipse.tm4e.registry.grammars` extension point. Take a sample with TypeScript and Angular which defines:
+
+ * HTML content inside `@Component/template`
+ * CSS content inside `@Component/styles`
+
+A `plugin A` can provide `TypeScript grammar` like this:
+
+```xml
+<extension
+      point="org.eclipse.tm4e.registry.grammars">
+  <grammar
+  		scopeName="source.ts"
+        path="./syntaxes/TypeScript.tmLanguage.json" >
+  </grammar>
+</extension>
+```
+
+And colorization is like this:
+
+![Angular Editor Without Injection](images/AngularEditorWithoutInjection.png)
+
+A `plugin B` can inject grammar to existing `TypeScript grammar` to support HTML & CSS syntax coloration for `@Component/template`/`@Component/styles` with `injection` extension point:
+
+```xml
+<extension
+      point="org.eclipse.tm4e.registry.grammars">
+  	<injection scopeName="template.ng" injectTo="source.ts"/>
+  	<injection scopeName="styles.ng" injectTo="source.ts"/>
+</extension>
+```
+
+And colorization is like this:
+
+![Angular Editor With Injection](images/AngularEditorWithInjection.png)
+
 ### themes
 
 TM4E provides several default themes (Light, Dark) which is linked to the Eclipse Appearance
