@@ -41,7 +41,7 @@ Unlike VSCode onEnterRules are in the configuration file and not in the `extensi
 
 **VSCode extension.ts onEnterRule format:**
 
-```json
+```
 {
     beforeText: /^\s*\/{3}.*$/,
     action: { indentAction: IndentAction.None, appendText: '/// ' },
@@ -49,7 +49,7 @@ Unlike VSCode onEnterRules are in the configuration file and not in the `extensi
 ```
 **TM4E language-configuration.json onEnterRule format:**
 
-```json
+```
 {
     "beforeText": "^\\s*/{3}.*$",
     "action":{ "indentAction": "None", "appendText": "/// " }
