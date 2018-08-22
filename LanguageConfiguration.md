@@ -58,7 +58,8 @@ Notice the change in escape format (`\`) in regex statements and the use of the 
 #### Contributing a Configuration File
 
 For Plugin Developers. use the `org.eclipse.tm4e.languageconfiguration.languageConfigurations` extension point in your `plugin.xml` file:
-```
+
+```xml
 <extension
       point="org.eclipse.tm4e.languageconfiguration.languageConfigurations">
    <languageConfiguration
@@ -67,5 +68,4 @@ For Plugin Developers. use the `org.eclipse.tm4e.languageconfiguration.languageC
    </languageConfiguration>
 </extension>
 ```
-
 For users, go to the **TextMate > Language Configuration** preference page to associate any `*language-configuration.json` from either the workspace or file system with a content type.
