@@ -40,14 +40,16 @@ The syntax of the configuration file allows for any combination of the following
 Unlike VSCode onEnterRules are in the configuration file and not in the `extension.ts` file.
 
 **VSCode extension.ts onEnterRule format:**
-```tm
+
+```json
 {
     beforeText: /^\s*\/{3}.*$/,
     action: { indentAction: IndentAction.None, appendText: '/// ' },
 }
 ```
 **TM4E language-configuration.json onEnterRule format:**
-```
+
+```json
 {
     "beforeText": "^\\s*/{3}.*$",
     "action":{ "indentAction": "None", "appendText": "/// " }
